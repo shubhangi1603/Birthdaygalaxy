@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Galaxy of Birthday Wishes</title>
+<style>
+:root{--pink:#ffb6df;--cyan:#9cecff;--gold:#ffe7a3;--ink:#090b25}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 20% 10%,#30215e 0,transparent 35%),radial-gradient(ellipse at 80% 35%,#172f64 0,transparent 38%),linear-gradient(160deg,#07091f,#111338 55%,#08091d);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1px 1px at 80px 90px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 150px 40px,#bcecff 98%,transparent);background-size:190px 140px;z-index:-1}
+header{text-align:center;padding:64px 18px 36px}.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);font-size:.75rem}
+h1{font-family:Georgia,serif;font-size:clamp(2.5rem,8vw,5.4rem);line-height:1.02;margin:15px 0;background:linear-gradient(90deg,#fff,var(--pink),var(--gold));-webkit-background-clip:text;color:transparent;text-shadow:0 0 35px #b18bff33}
+.sub{color:#d6d9f5;max-width:620px;margin:0 auto 24px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:0 12px 28px}
+nav a,.btn{border:1px solid #ffffff35;border-radius:999px;padding:10px 16px;color:#fff;text-decoration:none;background:#ffffff12;backdrop-filter:blur(8px);cursor:pointer;font:inherit;transition:.2s}
+nav a:hover,.btn:hover{background:#ffffff25;transform:translateY(-2px)}
+main{max-width:1050px;margin:auto;padding:0 16px 70px}.panel{background:linear-gradient(135deg,#ffffff14,#ffffff08);border:1px solid #ffffff24;border-radius:24px;padding:clamp(20px,4vw,34px);margin:20px 0;box-shadow:0 18px 60px #0003;backdrop-filter:blur(12px)}
+h2{font-family:Georgia,serif;font-size:2rem;margin:0 0 8px;color:var(--gold)}.muted{color:#c8cce9}
+.center{text-align:center}.cake-wrap{font-size:6rem;filter:drop-shadow(0 0 24px #ff9edc66);margin:12px 0}.flame{display:inline-block;animation:flicker .6s infinite alternate;transform-origin:bottom}
+@keyframes flicker{to{transform:scale(.8) rotate(5deg);opacity:.7}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.balloon{height:135px;border:0;border-radius:50% 50% 46% 46%;font-size:2rem;color:#24143d;cursor:pointer;box-shadow:inset -10px -12px 20px #0002,0 12px 25px #0003;position:relative;transition:.2s}
+.balloon:after{content:"";position:absolute;bottom:-19px;left:50%;height:22px;border-left:1px solid #ffffff9c}
+.balloon:hover{transform:translateY(-7px) rotate(3deg)}.balloon span{display:block;font-size:.75rem;font-weight:700;margin-top:6px}
+.message{min-height:44px;margin-top:18px;color:var(--pink);font-size:1.1rem}
+input,textarea{width:100%;padding:12px 14px;border:1px solid #ffffff35;border-radius:12px;background:#080d2c;color:white;font:inherit;margin:7px 0 14px}
+label{display:block;color:#e5e7ff;font-size:.92rem}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:14px}
+.photo{height:170px;border:1px dashed #ffffff55;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:#ffffff0b;color:#cbd0f3;text-align:center}
+.photo img{width:100%;height:100%;object-fit:cover}
+.letter{max-width:650px;margin:18px auto;padding:26px;border-radius:16px;background:#fff0d9;color:#45304c;display:none;font-family:Georgia,serif;font-size:1.1rem;line-height:1.7;white-space:pre-wrap}
+#quizResult{color:var(--gold);min-height:30px}.count{font-size:clamp(1.5rem,5vw,3rem);font-weight:700;color:var(--cyan);margin:14px 0}
+footer{text-align:center;color:#aeb4da;padding:0 15px 35px;font-size:.9rem}
+.small{font-size:.85rem;color:#b9c1e9}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:520px){header{padding-top:45px}.panel{border-radius:18px}.balloon{height:115px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">A universe made just for you ✦</div>
+ <h1>Happy Birthday,<br><span id="heroName">Starshine</span>!</h1>
+ <p class="sub">Today, the universe has one very important reason to sparkle. Explore your little galaxy of surprises.</p>
+ <div class="row"><button class="btn" id="musicBtn">♫ Play galaxy music</button><a class="btn" href="#surprises">Explore surprises ↓</a></div>
+ <p class="small">Tip: personalise the page in the settings section at the bottom.</p>
+</header>
+<nav><a href="#cake">Birthday cake</a><a href="#balloons">Balloons</a><a href="#memories">Memories</a><a href="#letter">Secret letter</a><a href="#games">Mini game</a><a href="#countdown">Countdown</a></nav>
+<main id="surprises">
+<section class="panel center" id="cake">
+ <h2>Make a birthday wish</h2><p class="muted">Tap the cake to blow out the candles, then make a wish!</p>
+ <div class="cake-wrap" id="cakeArt"><span class="flame">🕯️</span>🎂<span class="flame">🕯️</span></div>
+ <button class="btn" id="cakeBtn">Blow out the candles ✨</button><p class="message" id="cakeMsg"></p>
+</section>
+<section class="panel center" id="balloons">
+ <h2>Pop a little happiness</h2><p class="muted">Choose a balloon. Each one is hiding a tiny birthday wish.</p>
+ <div class="grid" id="balloonGrid">
+  <button class="balloon" style="background:linear-gradient(140deg,#ffc5e6,#ed77bc)" data-msg="May your year be full of laughter and lovely surprises!">🎈<span>Pop me</span></button>
+  <button class="balloon" style="background:linear-gradient(140deg,#b6f1ff,#64b8e7)" data-msg="Keep being wonderfully, unapologetically you.">🎈<span>Pop me</span></button>
+  <button class="balloon" style="background:linear-gradient(140deg,#ffe8a8,#e6a94c)" data-msg="May your biggest dreams find their way to you.">🎈<span>Pop me</span></button>
+  <button class="balloon" style="background:linear-gradient(140deg,#d8c3ff,#9b7be8)" data-msg="Here's to new adventures, good people and great memories.">🎈<span>Pop me</span></button>
+ </div><p class="message" id="balloonMsg" aria-live="polite"></p>
+</section>
+<section class="panel" id="memories">
+ <h2 class="center">Our little memory constellation</h2><p class="muted center">Add photos from your device. They appear on this page while it is open.</p>
+ <label for="photos">Choose photos</label><input id="photos" type="file" accept="image/*" multiple>
+ <div class="photo-grid" id="photoGrid"><div class="photo">Your favourite memories<br>will shine here ✦</div><div class="photo">Add photos above<br>to begin ✦</div><div class="photo">Every picture tells<br>a story ✦</div></div>
+ <p class="small">For a shared website, add the photos to the website folder before publishing. Photos selected here are not uploaded automatically.</p>
+</section>
+<section class="panel center" id="letter">
+ <h2>A letter from the stars</h2><p class="muted">There's a little note waiting just for you.</p>
+ <button class="btn" id="letterBtn">Open your secret letter 💌</button>
+ <div class="letter" id="letterText">Dear Starshine,
+
+I hope this new chapter brings you countless reasons to smile, exciting adventures and people who make you feel appreciated.
+
+Never forget how special your presence is. Keep dreaming big, laughing loudly and making beautiful memories.
+
+Wishing you the happiest birthday!
+
+With lots of love ✨</div>
+</section>
+<section class="panel center" id="games">
+ <h2>Birthday brain spark</h2><p class="muted">A tiny birthday quiz. Choose your answer!</p>
+ <p><strong>Which one is the best ingredient for a brilliant year?</strong></p>
+ <div class="row"><button class="btn answer">More laughter</button><button class="btn answer">New adventures</button><button class="btn answer">Kindness</button></div>
+ <p id="quizResult" aria-live="polite"></p>
+ <hr style="border-color:#ffffff22;margin:25px 0">
+ <p><strong>Bonus: spin the birthday wish wheel</strong></p><div class="count" id="wheelResult">✦ ✧ ✦</div><button class="btn" id="spinBtn">Spin for a wish</button>
+</section>
+<section class="panel center" id="countdown">
+ <h2>Another trip around the sun</h2><p class="muted">Set the birthday date to see the countdown.</p>
+ <label for="birthdayDate">Birthday date</label><input id="birthdayDate" type="date" style="max-width:260px">
+ <div class="count" id="countText">Choose a date above</div>
+</section>
+<section class="panel" id="settings">
+ <h2 class="center">Make this galaxy yours</h2><p class="muted center">Edit the name and letter before sharing your page.</p>
+ <label for="nameInput">Birthday person's name</label><input id="nameInput" maxlength="35" placeholder="Enter a name">
+ <label for="letterInput">Personal birthday letter</label><textarea id="letterInput" rows="6" placeholder="Write your own birthday message..."></textarea>
+ <div class="row"><button class="btn" id="saveBtn">Update birthday page</button><button class="btn" id="resetBtn">Reset sample text</button></div>
+ <p class="small center">Your edits stay in this browser tab. To make them permanent for everyone, edit the text in index.html before publishing.</p>
+</section>
+</main>
+<footer>Made with stardust, good wishes and a little bit of code. ✦</footer>
+<script>
+const $=id=>document.getElementById(id);
+let blown=false;
+$('cakeBtn').addEventListener('click',()=>{blown=!blown;$('cakeArt').innerHTML=blown?'🎂':'<span class="flame">🕯️</span>🎂<span class="flame">🕯️</span>';$('cakeMsg').textContent=blown?'✨ Candles out! May your wish come true.':'Your candles are glowing again!';$('cakeBtn').textContent=blown?'Light the candles again':'Blow out the candles ✨';});
+document.querySelectorAll('.balloon').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.popped)return;b.dataset.popped='1';b.textContent='💫';b.style.opacity='.45';$('balloonMsg').textContent=b.dataset.msg;}));
+$('letterBtn').addEventListener('click',()=>{const l=$('letterText');l.style.display=l.style.display==='block'?'none':'block';$('letterBtn').textContent=l.style.display==='block'?'Close your letter':'Open your secret letter 💌';});
+$('photos').addEventListener('change',e=>{const files=[...e.target.files];$('photoGrid').innerHTML='';files.forEach(file=>{const box=document.createElement('div');box.className='photo';const img=document.createElement('img');img.alt='Birthday memory';img.src=URL.createObjectURL(file);box.append(img);$('photoGrid').append(box);});});
+document.querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>{$('quizResult').textContent='Correct! All three make a year shine brighter. ✨';}));
+const wishes=['A year of adventures!','A year of laughter!','A year of new beginnings!','A year of wonderful surprises!','A year full of love!'];
+$('spinBtn').addEventListener('click',()=>{$('wheelResult').textContent='✦ '+wishes[Math.floor(Math.random()*wishes.length)]+' ✦';});
+$('nameInput').addEventListener('input',e=>$('heroName').textContent=e.target.value.trim()||'Starshine');
+$('saveBtn').addEventListener('click',()=>{const name=$('nameInput').value.trim()||'Starshine';$('heroName').textContent=name;$('letterText').textContent=$('letterInput').value||$('letterText').textContent;$('cakeMsg').textContent='Your birthday page has been updated in this tab!';});
+$('resetBtn').addEventListener('click',()=>{$('nameInput').value='';$('letterInput').value='';$('heroName').textContent='Starshine';$('letterText').textContent='Dear Starshine,\n\nI hope this new chapter brings you countless reasons to smile, exciting adventures and people who make you feel appreciated.\n\nNever forget how special your presence is. Keep dreaming big, laughing loudly and making beautiful memories.\n\nWishing you the happiest birthday!\n\nWith lots of love ✨';});
+let timer=null;
+$('birthdayDate').addEventListener('change',updateCountdown);
+function updateCountdown(){if(timer)clearInterval(timer);const val=$('birthdayDate').value;if(!val){$('countText').textContent='Choose a date above';return;}const target=new Date(val+'T00:00:00');function tick(){const now=new Date();let diff=target-now;if(diff<0){$('countText').textContent='🎉 It is birthday time!';return;}const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$('countText').textContent=`${d} days · ${h} hrs · ${m} mins · ${s} secs`;}tick();timer=setInterval(tick,1000);}
+let audioCtx=null,osc=null,gain=null,playing=false;
+$('musicBtn').addEventListener('click',async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();if(!playing){osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=261.63;gain.gain.value=.025;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();playing=true;$('musicBtn').textContent='Ⅱ Pause galaxy tone';}else{osc.stop();osc=null;playing=false;$('musicBtn').textContent='♫ Play galaxy music';}});
+</script>
+</body></html>
